@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text to QR Code Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='a.css')}}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Text to QR Code</h2>
+        <form action="/" method="post">
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.text.label }}
+                {{ form.text(size=32)}}
+                {% for msg in form.text.errors %}
+                {% if msg %}
+                <span>{{ msg }}</span>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+            <input type="submit" value="Generate QR Code">
+
+
+            <div>
+                {% if image %}
+                <h3>Generated QR Code:</h3>
+                <img src="{{ image }}" alt="QR Code" style="display: block; margin: 20px auto;" />
+
+                <div style="text-align: center; margin-top: 10px;">
+                    <a href="{{ image }}" download="qr_code.png" class="btn">Download QR Code</a>
+                </div>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
